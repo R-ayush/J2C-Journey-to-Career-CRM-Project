@@ -1,0 +1,88 @@
+<template>
+    <div class="kanban-container slds-p-around_medium">
+
+        <div class="slds-grid slds-grid_vertical-align-center slds-m-bottom_medium">
+            <lightning-icon icon-name="standard:service_territory_location" size="large"
+                class="slds-m-right_medium"></lightning-icon>
+            <div>
+                <h1 class="slds-text-heading_large slds-text-color_default slds-truncate">Candidate Pipeline</h1>
+                <p class="slds-text-body_small slds-text-color_weak">Drag and drop candidates to update their status in
+                    real time.</p>
+            </div>
+        </div>
+
+        <template if:true={isLoading}>
+            <div class="spinner-container slds-is-relative slds-m-top_xx-large">
+                <lightning-spinner alternative-text="Loading pipeline" size="medium"></lightning-spinner>
+            </div>
+        </template>
+
+        <template if:false={isLoading}>
+            <div class="kanban-board slds-grid slds-gutters slds-scrollable_x">
+
+                <!-- Iterate through our Status Columns -->
+                <template for:each={columns} for:item="column">
+                    <div key={column.name} class="slds-col slds-size_1-of-5 kanban-column slds-p-horizontal_x-small">
+                        <div class="column-header slds-p-around_small slds-m-bottom_small column-header-glass">
+                            <h2 class="column-title slds-truncate" title={column.name}>{column.name}</h2>
+                            <span class="count-badge">{column.candidates.length}</span>
+                        </div>
+
+                        <!-- The drop zone for the column -->
+                        <div class="column-body slds-p-around_small glass-layer" data-status={column.name}
+                            ondragover={handleDragOver} ondrop={handleDrop} ondragenter={handleDragEnter}
+                            ondragleave={handleDragLeave}>
+
+                            <!-- Iterate through Candidates in this status -->
+                            <template for:each={column.candidates} for:item="candidate">
+                                <div key={candidate.Id} class="candidate-card slds-m-bottom_medium" draggable="true"
+                                    data-id={candidate.Id} ondragstart={handleDragStart}>
+
+                                    <div class="card-inner slds-grid slds-grid_vertical">
+                                        <div class="slds-media slds-media_center slds-m-bottom_small">
+                                            <div class="slds-media__figure icon-wrapper">
+                                                <lightning-icon icon-name="standard:user"
+                                                    size="medium"></lightning-icon>
+                                            </div>
+                                            <div class="slds-media__body">
+                                                <h3 class="card-title-lg slds-truncate" title={candidate.Name}>
+                                                    {candidate.Name}</h3>
+                                                <p class="card-subtitle-md slds-truncate" title={candidate.jobName}>
+                                                    {candidate.jobName}</p>
+                                            </div>
+                                        </div>
+
+                                        <div class="card-details slds-grid slds-grid_vertical">
+                                            <span class="detail-row">
+                                                <lightning-icon icon-name="utility:email" size="x-small"
+                                                    class="slds-m-right_xx-small custom-icon-weak"></lightning-icon>
+                                                <span class="slds-truncate detail-text"
+                                                    title={candidate.Email__c}>{candidate.Email__c}</span>
+                                            </span>
+                                            <span class="detail-row slds-m-top_x-small">
+                                                <lightning-icon icon-name="utility:clock" size="x-small"
+                                                    class="slds-m-right_xx-small custom-icon-weak"></lightning-icon>
+                                                <span class="detail-text">{candidate.Experience__c} Yrs Exp.</span>
+                                            </span>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </template>
+
+                            <template if:false={column.candidates.length}>
+                                <div class="empty-column-state slds-text-align_center slds-p-around_medium">
+                                    <lightning-icon icon-name="utility:download" size="small"
+                                        class="slds-m-bottom_x-small opacity-50"></lightning-icon>
+                                    <p>Drop Here</p>
+                                </div>
+                            </template>
+
+                        </div>
+                    </div>
+                </template>
+
+            </div>
+        </template>
+    </div>
+</template>

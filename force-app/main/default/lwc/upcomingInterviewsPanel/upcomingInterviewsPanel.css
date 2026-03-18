@@ -1,0 +1,42 @@
+.interview-card {
+    height: 100%;
+}
+
+.timeline-container {
+    max-height: 400px;
+    overflow-y: auto;
+    background: #ffffff;
+    border-radius: 4px;
+}
+
+.icon-past {
+    background-color: #c23934 !important;
+    
+}
+
+.icon-today {
+    background-color: #04844b !important;
+    
+}
+
+.icon-future {
+    background-color: #005fb2 !important;
+    
+}
+
+.timeline-container::-webkit-scrollbar {
+    width: 6px;
+}
+
+.timeline-container::-webkit-scrollbar-track {
+    background: #f3f3f3;
+}
+
+.timeline-container::-webkit-scrollbar-thumb {
+    background: #c9c9c9;
+    border-radius: 3px;
+}
+
+.timeline-container::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}

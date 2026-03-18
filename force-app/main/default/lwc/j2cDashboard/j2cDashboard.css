@@ -1,0 +1,61 @@
+.metric-box {
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+    border: none;
+    position: relative;
+    overflow: hidden;
+    background: #ffffff;
+    padding: 1.5rem 1rem;
+}
+
+.metric-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 20px rgba(0, 0, 0, 0.12);
+}
+
+.theme-blue {
+    border-top: 4px solid #005fb2;
+}
+
+.theme-purple {
+    border-top: 4px solid #0b233f;
+}
+
+.theme-orange {
+    border-top: 4px solid #1a365d;
+}
+
+.theme-green {
+    border-top: 4px solid #2b4c7e;
+}
+
+.theme-gold {
+    border-top: 4px solid #3c64a3;
+}
+
+.metric-title {
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #5c7080;
+}
+
+.metric-value {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: #182a38;
+    margin-top: 0.5rem;
+}
+
+.metric-box::after {
+    content: '';
+    position: absolute;
+    top: -20px;
+    right: -20px;
+    width: 100px;
+    height: 100px;
+    background: radial-gradient(circle, rgba(0, 95, 178, 0.03) 0%, rgba(255, 255, 255, 0) 70%);
+    border-radius: 50%;
+}

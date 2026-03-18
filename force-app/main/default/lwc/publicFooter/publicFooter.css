@@ -1,0 +1,48 @@
+.footer-container {
+    background: #1a202c;
+    color: #cbd5e1;
+    padding: 1.5rem 2rem;
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    border-top: 3px solid #0070d2;
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.logo-text {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.logo-highlight {
+    color: #00a1e0;
+}
+
+.footer-links {
+    font-size: 0.9rem;
+}
+
+.footer-links a {
+    color: #94a3b8;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.footer-links a:hover {
+    color: #00a1e0;
+}
+
+.footer-copy {
+    font-size: 0.85rem;
+    color: #64748b;
+}
+
+@media (max-width: 768px) {
+    .slds-medium-size_1-of-3 {
+        text-align: center !important;
+        margin-bottom: 0.5rem;
+    }
+}

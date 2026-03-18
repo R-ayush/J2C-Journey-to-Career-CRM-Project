@@ -1,0 +1,53 @@
+<template>
+    <div class="slds-box stats-container slds-m-bottom_large">
+        <div class="slds-grid slds-wrap slds-grid_align-space slds-grid_vertical-align-center">
+
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3 slds-text-align_center slds-p-vertical_small">
+                <div class="stat-block">
+                    <p class="stat-number">
+                        <template if:true={isLoading}>
+                            <lightning-spinner alternative-text="Loading" size="small"
+                                class="inline-spinner"></lightning-spinner>
+                        </template>
+                        <template if:false={isLoading}>
+                            {stats.activeJobs}
+                        </template>
+                    </p>
+                    <p class="stat-label">Active Openings</p>
+                </div>
+            </div>
+
+            <div
+                class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3 slds-text-align_center slds-p-vertical_small divider-col">
+                <div class="stat-block">
+                    <p class="stat-number">
+                        <template if:true={isLoading}>
+                            <lightning-spinner alternative-text="Loading" size="small"
+                                class="inline-spinner"></lightning-spinner>
+                        </template>
+                        <template if:false={isLoading}>
+                            {stats.hiringCompanies}
+                        </template>
+                    </p>
+                    <p class="stat-label">Companies Hiring</p>
+                </div>
+            </div>
+
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3 slds-text-align_center slds-p-vertical_small">
+                <div class="stat-block">
+                    <p class="stat-number">
+                        100<span class="stat-percent">%</span>
+                    </p>
+                    <p class="stat-label">Placement Success</p>
+                </div>
+            </div>
+
+        </div>
+
+        <template if:true={errorMsg}>
+            <div class="slds-text-color_error slds-text-align_center slds-m-top_small">
+                <p class="slds-text-body_small">{errorMsg}</p>
+            </div>
+        </template>
+    </div>
+</template>

@@ -1,0 +1,56 @@
+.revenue-container {
+    background: linear-gradient(135deg, #0b233f 0%, #1a365d 100%);
+    border: 1px solid #000000;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(11, 35, 63, 0.2);
+    color: #f8f9fa;
+    padding: 2.5rem 1rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+
+.revenue-container:hover {
+    transform: scale(1.02);
+}
+
+.revenue-container::before {
+    content: '';
+    position: absolute;
+    top: -50px;
+    right: -50px;
+    width: 150px;
+    height: 150px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+}
+
+.revenue-container::after {
+    content: '';
+    position: absolute;
+    bottom: -30px;
+    left: -30px;
+    width: 100px;
+    height: 100px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+}
+
+.revenue-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    opacity: 0.9;
+}
+
+.revenue-value {
+    font-size: 3.5rem;
+    font-weight: 800;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    margin: 0;
+}
+
+:host {
+    display: block;
+}

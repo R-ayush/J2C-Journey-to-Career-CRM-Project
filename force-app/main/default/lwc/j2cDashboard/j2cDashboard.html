@@ -1,0 +1,58 @@
+<template>
+    <lightning-card title="J2C Executive Dashboard" icon-name="standard:dashboard" class="dashboard-card">
+        <div class="slds-p-around_medium" if:true={metrics}>
+            <lightning-layout multiple-rows horizontal-align="center">
+
+                <lightning-layout-item size="12" small-device-size="6" medium-device-size="4" padding="around-small">
+                    <div class="slds-box slds-text-align_center metric-box theme-blue">
+                        <lightning-icon icon-name="standard:account" size="medium" class="metric-icon"></lightning-icon>
+                        <p class="metric-title slds-m-top_small">Total Employers</p>
+                        <p class="metric-value">{metrics.totalEmployers}</p>
+                    </div>
+                </lightning-layout-item>
+
+                <lightning-layout-item size="12" small-device-size="6" medium-device-size="4" padding="around-small">
+                    <div class="slds-box slds-text-align_center metric-box theme-purple">
+                        <lightning-icon icon-name="custom:custom83" size="medium" class="metric-icon"></lightning-icon>
+                        <p class="metric-title slds-m-top_small">Active Jobs</p>
+                        <p class="metric-value">{metrics.activeJobs}</p>
+                    </div>
+                </lightning-layout-item>
+
+                <lightning-layout-item size="12" small-device-size="6" medium-device-size="4" padding="around-small">
+                    <div class="slds-box slds-text-align_center metric-box theme-orange">
+                        <lightning-icon icon-name="standard:user" size="medium" class="metric-icon"></lightning-icon>
+                        <p class="metric-title slds-m-top_small">Candidates in Interview</p>
+                        <p class="metric-value">{metrics.candidatesInInterview}</p>
+                    </div>
+                </lightning-layout-item>
+
+                <lightning-layout-item size="12" small-device-size="6" medium-device-size="6" padding="around-small">
+                    <div class="slds-box slds-text-align_center metric-box theme-green">
+                        <lightning-icon icon-name="standard:task" size="medium" class="metric-icon"></lightning-icon>
+                        <p class="metric-title slds-m-top_small">Total Placements</p>
+                        <p class="metric-value">{metrics.totalPlacements}</p>
+                    </div>
+                </lightning-layout-item>
+
+                <lightning-layout-item size="12" small-device-size="12" medium-device-size="6" padding="around-small">
+                    <div class="slds-box slds-text-align_center metric-box theme-gold">
+                        <lightning-icon icon-name="standard:currency" size="medium"
+                            class="metric-icon"></lightning-icon>
+                        <p class="metric-title slds-m-top_small">Total Revenue Realized</p>
+                        <p class="metric-value">
+                            <lightning-formatted-number value={metrics.totalRevenue} style="currency"
+                                currency-code="USD" maximum-fraction-digits="0"></lightning-formatted-number>
+                        </p>
+                    </div>
+                </lightning-layout-item>
+
+            </lightning-layout>
+        </div>
+
+        <div if:true={error} class="slds-notify slds-notify_alert slds-theme_alert-texture slds-theme_error"
+            role="alert">
+            <h2>Error loading metrics: {error.message}</h2>
+        </div>
+    </lightning-card>
+</template>

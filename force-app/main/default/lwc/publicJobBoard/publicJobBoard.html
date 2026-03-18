@@ -1,0 +1,78 @@
+<template>
+    <div class="board-container slds-p-around_large slds-m-bottom_large">
+        <div class="header-section slds-m-bottom_x-large">
+            <h2 class="title-text slds-text-align_center">Explore Opportunities</h2>
+            <p class="subtitle-text slds-text-align_center">Find your next big career move with top organizations.</p>
+        </div>
+
+        <template if:true={isLoading}>
+            <div class="spinner-container slds-is-relative">
+                <lightning-spinner alternative-text="Loading Jobs" size="medium" variant="brand"></lightning-spinner>
+            </div>
+        </template>
+
+        <template if:true={errorMsg}>
+            <div class="error-container slds-text-align_center slds-m-bottom_medium">
+                {errorMsg}
+            </div>
+        </template>
+
+        <template if:true={hasJobs}>
+            <div class="slds-grid slds-wrap slds-gutters slds-grid_vertical-stretch slds-grid_align-center">
+                <template for:each={jobs} for:item="job">
+                    <div key={job.Id} class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3 slds-m-bottom_large">
+                        <div class="glass-card slds-p-around_medium">
+                            <div class="card-inner slds-grid slds-grid_vertical">
+                                
+                                <header class="card-header slds-media slds-media_center slds-m-bottom_medium">
+                                    <div class="slds-media__figure icon-wrapper">
+                                        <lightning-icon icon-name="custom:custom61" size="medium"></lightning-icon>
+                                    </div>
+                                    <div class="slds-media__body">
+                                        <h3 class="job-title slds-truncate" title={job.Name}>{job.Name}</h3>
+                                        <p class="company-name slds-truncate" title={job.employerName}>
+                                            <lightning-icon icon-name="utility:company" size="xx-small" class="slds-m-right_xx-small icon-gray"></lightning-icon>
+                                            {job.employerName}
+                                        </p>
+                                    </div>
+                                </header>
+
+                                <div class="card-body slds-m-bottom_medium">
+                                    <div class="info-row">
+                                        <span class="info-label">Salary Range</span>
+                                        <span class="info-value highlight-green">{job.salary}</span>
+                                    </div>
+                                    <div class="info-row">
+                                        <span class="info-label">Open Roles</span>
+                                        <span class="info-value highlight-blue">{job.openings}</span>
+                                    </div>
+                                    
+                                    <div class="skills-box slds-m-top_medium slds-p-around_small">
+                                        <span class="skills-title">Required Skills</span>
+                                        <p class="skills-text slds-truncate" title={job.skills}>{job.skills}</p>
+                                    </div>
+                                </div>
+
+                                <footer class="card-footer slds-m-top_auto">
+                                    <button class="btn-gradient" data-id={job.Id} onclick={handleApplyClick}>
+                                        Apply Now
+                                    </button>
+                                </footer>
+
+                            </div>
+                        </div>
+                    </div>
+                </template>
+            </div>
+        </template>
+
+        <template if:false={isLoading}>
+            <template if:false={hasJobs}>
+                <div class="empty-state slds-text-align_center slds-p-around_xx-large">
+                    <lightning-icon icon-name="utility:search" size="large" class="slds-m-bottom_medium opacity-50"></lightning-icon>
+                    <p class="slds-text-heading_small opacity-70">No active openings at this time.</p>
+                </div>
+            </template>
+        </template>
+    </div>
+</template>

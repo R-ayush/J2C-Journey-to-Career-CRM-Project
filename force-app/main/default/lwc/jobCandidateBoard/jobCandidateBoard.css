@@ -1,0 +1,43 @@
+.pipeline-card {
+    background-color: #fbfcff;
+}
+
+.job-section {
+    background: #ffffff;
+    border-radius: 8px;
+    margin-bottom: 0.5rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    border: 1px solid #e5e7eb;
+}
+
+.job-details-box {
+    background: #fdfdfd;
+    border-left: 4px solid #005fb2;
+}
+
+.table-container {
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.custom-table {
+    background-color: transparent;
+}
+
+.custom-table th {
+    background-color: #f7fafc;
+    color: #4a5568;
+    font-weight: 600;
+}
+
+.table-row-hover:hover>td {
+    background-color: #ebf4ff !important;
+    transition: background-color 0.2s ease;
+}
+
+.custom-badge {
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 700;
+}

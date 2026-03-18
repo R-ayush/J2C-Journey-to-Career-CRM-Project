@@ -1,0 +1,85 @@
+<template>
+    <div class="glass-form-container slds-p-around_x-large slds-m-bottom_xx-large">
+        <div class="form-header slds-text-align_center slds-m-bottom_x-large">
+            <h2 class="title-text">Join Our Network</h2>
+            <p class="subtitle-text">Submit your details and we'll connect you with top employers.</p>
+        </div>
+
+        <template if:true={isSuccess}>
+            <div class="success-box slds-p-around_medium slds-text-align_center slds-m-bottom_large" role="alert">
+                <lightning-icon icon-name="action:approval" size="medium" class="slds-m-bottom_small"></lightning-icon>
+                <h3 class="success-title">Application Submitted Successfully!</h3>
+                <p class="success-msg">Thank you for applying. A recruiter will review your profile and reach out soon.</p>
+            </div>
+            <div class="slds-text-align_center slds-m-top_large">
+                <button class="btn-gradient-outline" onclick={resetForm}>Submit Another Application</button>
+            </div>
+        </template>
+
+        <template if:false={isSuccess}>
+            <div class="slds-form form-body">
+                <template if:true={errorMsg}>
+                    <div class="error-box slds-p-around_small slds-m-bottom_medium slds-text-align_center">
+                        <lightning-icon icon-name="utility:error" size="small" class="error-icon slds-m-right_x-small"></lightning-icon>
+                        {errorMsg}
+                    </div>
+                </template>
+
+                <div class="input-group slds-m-bottom_large">
+                    <lightning-combobox name="jobId" label="Select Position" value={formData.jobId}
+                        placeholder="Choose an open position..." options={jobOptions} required onchange={handleChange}
+                        class="custom-input">
+                    </lightning-combobox>
+                </div>
+
+                <div class="input-group slds-m-bottom_medium">
+                    <lightning-input name="fullName" label="Full Name" value={formData.fullName} required
+                        onchange={handleChange} class="custom-input">
+                    </lightning-input>
+                </div>
+
+                <div class="slds-grid slds-gutters slds-wrap slds-m-bottom_medium">
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-m-bottom_medium input-group">
+                        <lightning-input name="email" type="email" label="Email Address" value={formData.email} required
+                            onchange={handleChange} class="custom-input">
+                        </lightning-input>
+                    </div>
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-m-bottom_medium input-group">
+                        <lightning-input name="phone" type="tel" label="Phone Number" value={formData.phone} required
+                            onchange={handleChange} class="custom-input">
+                        </lightning-input>
+                    </div>
+                </div>
+
+                <div class="slds-grid slds-gutters slds-wrap slds-m-bottom_medium">
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-m-bottom_medium input-group">
+                        <lightning-input name="experience" type="number" label="Years of Experience" value={formData.experience}
+                            required min="0" step="0.1" onchange={handleChange} class="custom-input">
+                        </lightning-input>
+                    </div>
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-m-bottom_medium input-group">
+                        <lightning-input name="resumeUrl" type="url" label="Resume/Portfolio Link" value={formData.resumeUrl}
+                            onchange={handleChange} class="custom-input">
+                        </lightning-input>
+                    </div>
+                </div>
+
+                <div class="input-group slds-m-bottom_x-large">
+                    <lightning-textarea name="skills" label="Primary Skills (e.g., LWC, React, Financial Modeling)"
+                        value={formData.skills} required onchange={handleChange} class="custom-input custom-textarea">
+                    </lightning-textarea>
+                </div>
+
+                <div class="slds-text-align_center action-container slds-is-relative">
+                    <button class="btn-gradient-submit" onclick={handleSubmit} disabled={isLoading}>
+                        <span if:false={isLoading}>Submit Application</span>
+                        <span if:true={isLoading}>Submitting...</span>
+                    </button>
+                    <div if:true={isLoading} class="spinner-overlay">
+                        <lightning-spinner alternative-text="Loading" size="small" variant="brand"></lightning-spinner>
+                    </div>
+                </div>
+            </div>
+        </template>
+    </div>
+</template>

@@ -1,0 +1,104 @@
+<template>
+    <lightning-card title="Job & Candidate Pipeline" icon-name="custom:custom83" class="pipeline-card">
+        <div class="slds-p-around_medium">
+            <template if:true={jobs}>
+                <lightning-accordion allow-multiple-sections-open active-section-name={activeSections}>
+                    <template for:each={jobs} for:item="job">
+                        <lightning-accordion-section name={job.Id} label={job.Name} key={job.Id} class="job-section">
+
+                            <div class="slds-box slds-box_small slds-m-bottom_medium job-details-box slds-theme_shade">
+                                <lightning-layout vertical-align="center">
+                                    <lightning-layout-item padding="horizontal-small">
+                                        <lightning-icon icon-name="standard:case" size="small"
+                                            class="slds-m-right_x-small"></lightning-icon>
+                                        <strong>Status:</strong>
+                                        <lightning-badge label={job.Status__c}
+                                            class="slds-m-left_xx-small custom-badge"></lightning-badge>
+                                    </lightning-layout-item>
+                                    <lightning-layout-item padding="horizontal-small">
+                                        <lightning-icon icon-name="utility:groups" size="x-small"
+                                            class="slds-m-right_x-small"></lightning-icon>
+                                        <strong>Open Positions:</strong> {job.Open_Positions__c}
+                                    </lightning-layout-item>
+                                    <lightning-layout-item padding="horizontal-small">
+                                        <lightning-icon icon-name="utility:money" size="x-small"
+                                            class="slds-m-right_x-small"></lightning-icon>
+                                        <strong>Salary Range:</strong> <lightning-formatted-number
+                                            value={job.Salary_Range__c} style="currency" currency-code="USD"
+                                            maximum-fraction-digits="0"></lightning-formatted-number>
+                                    </lightning-layout-item>
+                                </lightning-layout>
+                            </div>
+
+                            <template if:true={job.Candidates__r}>
+                                <div class="table-container slds-scrollable_x">
+                                    <table
+                                        class="slds-table slds-table_cell-buffer slds-table_bordered slds-table_striped custom-table">
+                                        <thead>
+                                            <tr class="slds-line-height_reset">
+                                                <th scope="col">
+                                                    <div class="slds-truncate slds-text-title_caps">Applicant Name</div>
+                                                </th>
+                                                <th scope="col">
+                                                    <div class="slds-truncate slds-text-title_caps">Status</div>
+                                                </th>
+                                                <th scope="col">
+                                                    <div class="slds-truncate slds-text-title_caps">Experience (Yrs)
+                                                    </div>
+                                                </th>
+                                                <th scope="col">
+                                                    <div class="slds-truncate slds-text-title_caps">Contact</div>
+                                                </th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <template for:each={job.Candidates__r} for:item="candidate">
+                                                <tr key={candidate.Id} class="table-row-hover">
+                                                    <td data-label="Name">
+                                                        <div class="slds-truncate slds-text-title_bold">
+                                                            <lightning-icon icon-name="standard:user" size="small"
+                                                                class="slds-m-right_small slds-icon-standard-user slds-icon_small"></lightning-icon>
+                                                            {candidate.Name}
+                                                        </div>
+                                                    </td>
+                                                    <td data-label="Status">
+                                                        <div class="slds-truncate">
+                                                            <lightning-badge
+                                                                label={candidate.Status__c}></lightning-badge>
+                                                        </div>
+                                                    </td>
+                                                    <td data-label="Experience">
+                                                        <div class="slds-truncate slds-badge slds-badge_lightest">
+                                                            {candidate.Experience__c} Yrs</div>
+                                                    </td>
+                                                    <td data-label="Contact">
+                                                        <div class="slds-truncate"><a
+                                                                href="mailto:{candidate.Email__c}">{candidate.Email__c}</a>
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                            </template>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </template>
+                            <template if:false={job.Candidates__r}>
+                                <div class="slds-illustration slds-illustration_small" aria-hidden="true">
+                                    <div class="slds-text-longform">
+                                        <h3 class="slds-text-heading_small slds-text-color_weak slds-m-top_medium">No
+                                            Candidates applied yet</h3>
+                                    </div>
+                                </div>
+                            </template>
+                        </lightning-accordion-section>
+                    </template>
+                </lightning-accordion>
+            </template>
+            <template if:true={error}>
+                <div class="slds-notify slds-notify_alert slds-theme_alert-texture slds-theme_error" role="alert">
+                    <h2>Error loading jobs: {error.message}</h2>
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>

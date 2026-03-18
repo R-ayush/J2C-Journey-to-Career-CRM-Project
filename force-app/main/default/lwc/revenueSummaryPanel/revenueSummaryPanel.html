@@ -1,0 +1,22 @@
+<template>
+    <lightning-card title="Revenue Realization" icon-name="standard:reward">
+        <div class="slds-p-around_medium">
+            <template if:true={metrics}>
+                <div class="revenue-container slds-box slds-text-align_center">
+                    <lightning-icon icon-name="custom:custom17" size="large"
+                        class="revenue-icon slds-m-bottom_small"></lightning-icon>
+                    <p class="revenue-title">Total Processed Value</p>
+                    <p class="revenue-value slds-p-top_small">
+                        <lightning-formatted-number value={metrics.totalRevenue} style="currency" currency-code="USD"
+                            maximum-fraction-digits="0"></lightning-formatted-number>
+                    </p>
+                </div>
+            </template>
+            <template if:true={error}>
+                <div class="slds-notify slds-notify_alert slds-theme_alert-texture slds-theme_error" role="alert">
+                    <h2>Failed to load revenue data: {error.message}</h2>
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>
